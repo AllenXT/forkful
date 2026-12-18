@@ -5,7 +5,7 @@ spring:
     virtual:
       enabled: true # Java 21+ virtual threads serve requests
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/forkful}
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/forkful}
     username: ${DATABASE_USERNAME:forkful}
     password: ${DATABASE_PASSWORD:forkful}
   jpa:
@@ -18,7 +18,7 @@ spring:
     locations: classpath:db/migration
   data:
     redis:
-      url: ${REDIS_URL:redis://localhost:6379}
+      url: ${REDIS_URL:redis://localhost:6380}
   cache:
     type: redis
     redis:

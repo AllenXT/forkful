@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: forkful
+    folder: Forkful
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

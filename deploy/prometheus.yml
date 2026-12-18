@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: forkful-backend
+    metrics_path: /actuator/prometheus
+    static_configs:
+      # backend container (compose "app" profile) or a backend running on the host
+      - targets: ["backend:8080", "host.docker.internal:8080"]
