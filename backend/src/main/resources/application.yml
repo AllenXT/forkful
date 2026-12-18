@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: forkful
+  threads:
+    virtual:
+      enabled: true # Java 21+ virtual threads serve requests
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/forkful}
+    username: ${DATABASE_USERNAME:forkful}
+    password: ${DATABASE_PASSWORD:forkful}
+  jpa:
+    open-in-view: false # no lazy loading from controllers; services return DTOs
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema; Hibernate only checks it
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+    consumer:
+      auto-offset-reset: latest
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  forward-headers-strategy: framework
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: forkful
+
+springdoc:
+  api-docs:
+    path: /api/docs
+  swagger-ui:
+    path: /api/docs/ui
+
+forkful:
+  jwt:
+    # HMAC key for access tokens; set a long random value in production.
+    secret: ${JWT_SECRET:dev-only-jwt-secret-change-me-please-0123456789abcdef}
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d
+  cookie-secure: ${COOKIE_SECURE:false}
+  tax-rate: 0.0875
+  kafka:
+    order-events-topic: forkful.order-events
+  outbox:
+    poll-interval: PT0.3S
