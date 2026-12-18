@@ -51,6 +51,10 @@ management:
   metrics:
     tags:
       application: forkful
+    distribution:
+      # Publish histogram buckets so Prometheus can compute p95/p99 latency.
+      percentiles-histogram:
+        http.server.requests: true
 
 springdoc:
   api-docs:
